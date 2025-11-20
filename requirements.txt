@@ -1,0 +1,13 @@
+# Core build dependencies
+pyinstaller>=6.0.0
+pywin32>=306
+
+# Standard library support (bundled with Python but explicitly listed for clarity)
+setuptools>=68.0.0
+wheel>=0.41.0
+
+# Optional for enhanced Windows integration
+pillow>=10.0.0
+
+# Development dependencies (optional)
+# pip install -r requirements.txt to get everything needed for building
