@@ -10,7 +10,7 @@
 ### 1. Get the Source Code
 ```bash
 # Option A: Clone with Git
-git clone https://github.com/your-username/vein-mod-loader.git
+git clone https://github.com/mikeybowman/vein_mod_loader.git
 cd vein-mod-loader
 
 # Option B: Download ZIP and extract

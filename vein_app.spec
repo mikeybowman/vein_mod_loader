@@ -1,64 +1,43 @@
 # -*- mode: python ; coding: utf-8 -*-
 
-# VEIN Mod Loader - Complete Standalone Build Specification
-# This spec file bundles ALL dependencies so the .exe works on any Windows PC
-
 import os
 
 block_cipher = None
 
-# Comprehensive analysis with all dependencies
 a = Analysis(
     ['vein_app.py'],
     pathex=[],
     binaries=[],
     datas=[
-        ('img', 'img'),  # Bundle all images
+        ('img', 'img'),
     ],
     hiddenimports=[
-        # Core Python modules
         'tkinter',
         'tkinter.ttk',
         'tkinter.filedialog',
         'tkinter.messagebox',
         'tkinter.simpledialog',
-        
-        # Our modules
         'vein_core',
-        'vein_config', 
+        'vein_config',
         'vein_theme',
-        
-        # Windows API
         'win32api',
-        'win32con', 
+        'win32con',
         'win32gui',
         'win32process',
         'pywintypes',
         'winreg',
-        
-        # Standard library modules
         'os',
         'sys',
         'subprocess',
         'datetime',
-        'time',
         'shutil',
         'webbrowser',
         'json',
         're',
         'typing',
-        
-        # Additional modules that might be needed
         'collections',
-        'functools',
-        'itertools',
-        'platform',
-        'threading',
-        'urllib',
-        'urllib.parse',
         'pathlib',
-        
-        # Encoding modules
+        'threading',
         'encodings',
         'encodings.utf_8',
         'encodings.cp1252',
@@ -68,7 +47,6 @@ a = Analysis(
     hooksconfig={},
     runtime_hooks=[],
     excludes=[
-        # Exclude heavy unused libraries
         'matplotlib',
         'numpy',
         'scipy',
@@ -101,14 +79,12 @@ a = Analysis(
     noarchive=False,
 )
 
-# Bundle everything into the executable
 pyz = PYZ(
-    a.pure, 
+    a.pure,
     a.zipped_data,
     cipher=block_cipher,
 )
 
-# Create standalone executable with all dependencies
 exe = EXE(
     pyz,
     a.scripts,
@@ -123,15 +99,11 @@ exe = EXE(
     upx=True,
     upx_exclude=[],
     runtime_tmpdir=None,
-    console=False,  # No console window
+    console=False,
     disable_windowed_traceback=False,
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon='img\\vein.ico',
+    icon='img\\VEIN.ico',
     version='version_info.py',
 )
-
-
-
-
